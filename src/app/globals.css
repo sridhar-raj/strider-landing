@@ -1,0 +1,18 @@
+/* Switzer (Fontshare, ITF Free Font License) for the interface. */
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=block");
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #efefef;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sl-font-switzer {
+  --font-switzer: "Switzer";
+}
