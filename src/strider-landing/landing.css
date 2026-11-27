@@ -1,0 +1,1086 @@
+/* Strider's landing page: one pinned stage behind the whole page, the sections scrolling over it. */
+.sl {
+  --ink: #141414;
+  --mute: #6b6b6b;
+  --paper: #efefef;
+  --red: #ff2b36;
+  --line: rgba(20, 20, 20, 0.1);
+  --screen: 100dvh;
+  --gutter: clamp(20px, 5vw, 80px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* flat paper, so the text washes blend in with no visible edge */
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-switzer), system-ui, sans-serif;
+  scrollbar-width: none;
+}
+
+.sl::-webkit-scrollbar {
+  display: none;
+}
+
+.sl h1,
+.sl h2,
+.sl p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ stage */
+
+/* Sticky for the whole page: it takes no space (the negative margin) and stays one screen tall. */
+.sl-stage {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  height: var(--screen);
+  margin-bottom: calc(var(--screen) * -1);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sl-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The giant pixel lettering stands behind the robot on the first screen, then fades as you scroll. */
+.sl-pixel {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-pixel), monospace;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: #fbfbfb;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.sl-pixel span {
+  position: absolute;
+  writing-mode: vertical-rl;
+}
+
+.sl-px-a {
+  left: 38%;
+  bottom: -2%;
+  font-size: 17vw;
+}
+
+.sl-px-b {
+  right: 18%;
+  top: -3%;
+  font-size: 13vw;
+}
+
+/* A thin red line on the right edge fills as you go down the page. */
+.sl-progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--red);
+  transform-origin: top center;
+}
+
+/* Callouts in the open-up chapter: leaders in an SVG overlay, labels at their ends. */
+.sl-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-leaders g {
+  opacity: 0;
+}
+
+.sl-leaders line {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.sl-leaders circle {
+  fill: #ffffff;
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.sl-call {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.sl-call span {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(20, 20, 20, 0.9);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-50%);
+}
+
+.sl-call span b {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.sl-call[data-side="right"] span {
+  left: 4px;
+}
+
+.sl-call[data-side="left"] span {
+  right: 4px;
+}
+
+/* ---------------------------------------------------------- content */
+
+.sl-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sl-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--screen);
+  padding: 96px var(--gutter);
+}
+
+/* Copy on the left, with a soft paper wash behind it so plan lines never run through the words. */
+.sl-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(460px, 42vw);
+}
+
+
+
+.sl-nav {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 64px;
+  margin-bottom: -64px;
+  padding: 0 var(--gutter);
+  font-size: 13px;
+  /* a soft paper fade, so whatever scrolls under the nav never runs into its links */
+  background: linear-gradient(rgba(236, 236, 236, 0.96) 55%, rgba(236, 236, 236, 0));
+}
+
+.sl-nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sl-nav > a {
+  justify-self: end;
+}
+
+.sl-brand {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sl-brand sup {
+  color: var(--red);
+}
+
+.sl-links {
+  display: flex;
+  gap: 28px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sl-links a {
+  color: var(--mute);
+}
+
+.sl-lede {
+  max-width: 40ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4a4a4a;
+}
+
+.sl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------- hero */
+
+.sl-live {
+  position: absolute;
+  top: 120px;
+  right: var(--gutter);
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sl-live i {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(255, 43, 54, 0.18);
+}
+
+.sl-read {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 40px;
+  display: flex;
+  gap: 48px;
+}
+
+.sl-read > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.sl-read b {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.sl-read small {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.sl-read > div > span {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.sl-bar {
+  display: block;
+  height: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.sl-bar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+
+/* The chapter marker: its number, a short red rule, its name. */
+.sl-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.sl-step b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sl-step i {
+  width: 28px;
+  height: 1px;
+  background: var(--red);
+}
+
+/* Three small facts under each chapter, ruled like a spec sheet. */
+.sl-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.sl-facts > div {
+  padding: 14px 12px 0 0;
+}
+
+.sl-facts > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.sl-facts dt {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.sl-facts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* -------------------------------------------------------------- specs */
+
+.sl-h {
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+/* --------------------------------------------------------------- tour */
+
+/* Four screens of scroll; the copy pins for all of them and takes no space of its own. */
+.sl-tour {
+  position: relative;
+}
+
+.sl-tour-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  height: var(--screen);
+  margin-bottom: calc(var(--screen) * -1);
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+
+.sl-tour-pin > * {
+  pointer-events: auto;
+}
+
+.sl-mark {
+  height: var(--screen);
+}
+
+/* The chapter rail: a line that fills in red with the scroll, the chapters beside it. */
+.sl-rail {
+  display: flex;
+  gap: 16px;
+  align-self: center;
+}
+
+.sl-rail-line {
+  position: relative;
+  width: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.sl-rail-line span {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: top center;
+}
+
+.sl-rail ol {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: #a6a6a6;
+}
+
+.sl-rail li {
+  display: flex;
+  gap: 10px;
+  transition: color 0.4s;
+}
+
+.sl-rail li b {
+  font-weight: 500;
+}
+
+.sl-rail li[data-done] {
+  color: var(--mute);
+}
+
+.sl-rail li[data-on] {
+  color: var(--ink);
+}
+
+.sl-rail li[data-on] b {
+  color: var(--red);
+}
+
+.sl-tour-copy {
+  position: relative;
+  width: min(460px, 38vw);
+}
+
+
+
+.sl-tour-copy > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sl-tour-copy h2 {
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.sl-tour-copy p {
+  max-width: 36ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #4a4a4a;
+}
+
+/* The chapter number, huge and pale, standing on the stage behind the robot. */
+.sl-pixel-num {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  height: 34vw;
+  overflow: hidden;
+  transform: translateY(-50%);
+  font-family: var(--font-pixel), monospace;
+  font-size: 30vw;
+  line-height: 1;
+  color: #f9f9f9;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.sl-pixel-num span {
+  display: block;
+}
+
+/* ------------------------------------------------------------ output */
+
+.sl-output {
+}
+
+/* The note and the card stack in the left column; the robot keeps the right half to itself. */
+.sl-output {
+  gap: 22px;
+}
+
+.sl-output-note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(480px, 40vw);
+}
+
+.sl-output-note p {
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4a4a4a;
+}
+
+.sl-output-note .sl-h {
+  font-size: clamp(24px, 2.2vw, 36px);
+}
+
+/* -------------------------------------------------------------- specs */
+
+/* A spec sheet on the left: the heading, then the four figures as a 2 × 2 grid of small cards; the
+   robot walks on the right. */
+.sl-specs {
+  justify-content: center;
+  gap: 28px;
+}
+
+.sl-specs-h {
+  align-self: flex-start;
+}
+
+.sl-band {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(560px, 44vw);
+}
+
+.sl-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.06), 0 18px 34px -26px rgba(20, 20, 20, 0.35);
+}
+
+.sl-meter {
+  position: relative;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(20, 20, 20, 0.08);
+}
+
+.sl-meter span {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--red);
+  transform-origin: left center;
+}
+
+.sl-num {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: clamp(40px, 3.6vw, 60px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-num small {
+  margin-left: 6px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--red);
+}
+
+.sl-spec-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+/* ---------------------------------------------------------- one night */
+
+/* Two screens of scroll; the clock and the steps pin while the night runs. */
+.sl-night {
+  position: relative;
+  height: calc(var(--screen) * 2);
+}
+
+.sl-night-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  height: var(--screen);
+  padding: 96px var(--gutter);
+  pointer-events: none;
+}
+
+.sl-night-copy,
+.sl-timeline {
+  position: relative;
+  width: min(460px, 40vw);
+  pointer-events: auto;
+}
+
+
+
+.sl-clock {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(64px, 8vw, 132px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-clock-bar {
+  display: block;
+  height: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.sl-clock-bar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left center;
+}
+
+.sl-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+
+.sl-timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 4px;
+  width: 2px;
+  background: var(--line);
+}
+
+.sl-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 14px;
+  opacity: 0.38;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-timeline li[data-on] {
+  opacity: 1;
+}
+
+.sl-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -23px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background-color 0.4s;
+}
+
+.sl-timeline li[data-on]::before {
+  background: var(--red);
+}
+
+.sl-timeline time {
+  grid-row: span 2;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.sl-timeline b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sl-timeline li span {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* ---------------------------------------------------------------- cta */
+
+.sl-cta .sl-copy {
+  width: min(760px, 54vw);
+}
+
+/* Rolling Letters splits into characters; keep the line whole so it never breaks inside a word. */
+.sl-cta h2 {
+  white-space: nowrap;
+}
+
+.sl-cta p {
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #4a4a4a;
+}
+
+.sl-foot {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 28px;
+  left: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.sl a:focus-visible,
+.sl button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------- floating tag */
+
+/* The robot's own tag rides over its back: its id and what it's doing, red when it notices you. */
+.sl-tag-float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.sl-tag-float > span {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 20px -12px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--mute);
+  transform: translateX(-50%);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.sl-tag-float b {
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+.sl-tag-float[data-on] > span {
+  background: var(--red);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sl-tag-float[data-on] b {
+  color: #ffffff;
+}
+
+/* The first screen's hint, gone as soon as you scroll. */
+.sl-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: var(--mute);
+  pointer-events: none;
+}
+
+.sl-hint i {
+  width: 1px;
+  height: 22px;
+  background: var(--red);
+}
+
+/* ------------------------------------------------------ drawing card */
+
+.sl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(480px, 40vw);
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(250, 250, 249, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 40px 80px -50px rgba(0, 0, 0, 0.35);
+}
+
+.sl-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sl-card header div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sl-card header b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sl-card header span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.sl-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 43, 54, 0.1);
+  color: var(--red) !important;
+}
+
+.sl-drawing {
+  position: relative;
+  padding: 18px 28px 26px 18px;
+  border-radius: 12px;
+  background: #fbfbfa;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.sl-drawing canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* dimension labels on the drawing's bottom and right edges */
+.sl-dim {
+  position: absolute;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  color: var(--mute);
+}
+
+.sl-dim-x {
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+}
+
+.sl-dim-y {
+  top: 50%;
+  right: -2px;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.sl-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sl-changes-h {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sl-changes ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-changes li {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #4a4a4a;
+}
+
+.sl-changes li b {
+  width: 48px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+}
+
+/* -------------------------------------------- tall frames and phones */
+
+/* Stacked: the robot stays centred up top, the copy sits low on a paper wash. */
+@media (max-aspect-ratio: 1/1) {
+  .sl-screen {
+    justify-content: flex-end;
+    padding-bottom: 72px;
+  }
+  .sl-copy,
+  .sl-cta .sl-copy,
+  .sl-card,
+  .sl-tour-copy,
+  .sl-night-copy,
+  .sl-timeline {
+    width: 100%;
+  }
+  .sl-tour-pin {
+    align-items: flex-end;
+    padding-bottom: 64px;
+  }
+  .sl-rail {
+    display: none;
+  }
+  .sl-output-note {
+    width: 100%;
+  }
+  .sl-band {
+    width: 100%;
+  }
+  .sl-night-pin {
+    justify-content: flex-end;
+  }
+  .sl-hint {
+    display: none;
+  }
+  .sl-specs {
+    align-items: stretch;
+  }
+  .sl-read {
+    position: static;
+    margin-top: 28px;
+  }
+  .sl-links {
+    display: none;
+  }
+  .sl-cta h2 {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .sl-facts dd {
+    font-size: 14px;
+  }
+  .sl-live {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ zigzag */
+
+/* The robot alternates sides down the page; where it walks on the left, the copy takes the right. */
+/* each chapter is one screen, its copy on the side the robot isn't on, scrolling with the page */
+.sl-chapter {
+  display: flex;
+  align-items: center;
+  padding: 96px var(--gutter);
+  box-sizing: border-box;
+}
+.sl-chapter[data-side="right"] {
+  justify-content: flex-end;
+}
+.sl-output[data-side="right"],
+.sl-night[data-side="right"] .sl-night-pin {
+  align-items: flex-end;
+}
+/* the big chapter number stands behind the robot, so it follows the robot */
+.sl-pixel-num[data-side="right"] {
+  right: auto;
+  left: 6%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sl-chapter {
+    align-items: flex-end;
+    justify-content: stretch;
+    padding-bottom: 64px;
+  }
+  .sl-output[data-side="right"],
+  .sl-night[data-side="right"] .sl-night-pin {
+    align-items: stretch;
+  }
+}
+
+/* Copy waits for the robot, then appears: each side's copy stays in its place in the page while the
+   robot is on (or crossing) that half, and rises in with a soft blur clearing (the first version's
+   appear) once the robot has walked clear. The stage sets data-clear-left/right on the page every
+   frame. */
+/* (the hero and the closing call keep the robot on the right, so their copy never waits: it plays
+   its own load and roll-in animations) */
+.sl-tour-copy,
+.sl-specs > *,
+.sl-output > *,
+.sl-night-copy,
+.sl-timeline {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl:not([data-clear-left])
+  :is(.sl-chapter[data-side="left"] .sl-tour-copy, .sl-output > *, .sl-specs > *),
+.sl:not([data-clear-right])
+  :is(.sl-chapter[data-side="right"] .sl-tour-copy, .sl-night-copy, .sl-timeline) {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  pointer-events: none;
+  /* hide quickly, so it is gone before the robot arrives */
+  transition-duration: 0.2s;
+}
+
+/* the drawing note's content rises in as one block; it keeps the note's column and gap */
+.sl-output-note > .sl-rise {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* the hero's subline stays on one line, so its full stop never wraps on its own */
+/* (Text Colour Sweep sets pre-wrap inline and splits the line into letters, so this needs !important) */
+.sl-hero .sl-copy p:not(.sl-lede) {
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  .sl-hero .sl-copy p:not(.sl-lede) {
+    white-space: pre-wrap !important;
+  }
+}
