@@ -1,6 +1,6 @@
 import { Geist_Mono, Silkscreen } from "next/font/google";
 
-// Switzer comes from Fontshare (see src/app/globals.css); this class sets its variable on the page.
+// Switzer comes from Fontshare (linked in src/app/layout.tsx); this class sets its variable on the page.
 export const switzer = { variable: "sl-font-switzer" };
 
 // Geist Mono (OFL) for every figure.

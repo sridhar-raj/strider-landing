@@ -17,10 +17,13 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "~0.186.0",
+    "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@11.20.0"
 }

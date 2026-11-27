@@ -1,18 +1,31 @@
-/* Switzer (Fontshare, ITF Free Font License) for the interface. */
-@import url("https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=block");
+@import "tailwindcss";
 
-html,
-body {
-  height: 100%;
-  margin: 0;
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
-  background: #efefef;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* Switzer (Fontshare) is linked in the layout; this class sets its variable on the page. */
 .sl-font-switzer {
   --font-switzer: "Switzer";
 }
